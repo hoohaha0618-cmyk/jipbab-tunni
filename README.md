@@ -40,15 +40,17 @@
 
 ## 기술
 
-- 단일 `index.html` (외부 요청 없음, 오프라인 동작), Canvas 2D 아이소메트릭 3D 오피스.
-- `src/` — `data.js`(레시피·팀·결재안·토의), `state.js`(주간 결재 상태 localStorage), `office.js`(3D 엔진·A* 길찾기·토론·라운지), `ui.js`(시트 UI), `portraits.js`, `style.css`, `body.html`, `voice.js`.
-- `tools/` — `build.py`(src → index.html), `verify.py`(라벨 고정성·사회적 대화·겹침 0건), `sim_test.py`(헤드리스 시뮬레이션), `chk.py`(데이터·링크·개인정보 검사).
+- Canvas 2D 아이소메트릭 3D 오피스 + A* 길찾기. 외부 CDN·요청 없이 저장소 파일만으로 오프라인 동작합니다.
+- 실행 번들(저장소 루트): `index.html` · `app.css` · `portraits.js` · `data.js` · `state.js` · `voice.js` · `office.js` · `ui.js` · `preview.html`
+- 용도: `data.js`(레시피 15선·팀·A/B/C안·토의·라운지), `state.js`(주간 결재 상태 localStorage), `office.js`(3D 엔진·A* 길찾기·토의·라운지), `ui.js`(결재함·레시피·팀·키친·라운지 시트 UI), `portraits.js`(9인+대표 아바타)
+- 빌드는 `src/`(읽기 좋은 원본) → `tools/build.py`(rjsmin/csscompressor 최소화) → 루트 번들. `tools/verify.py`(라벨 고정성·대표 대화·겹침 0건), `tools/sim_test.py`(헤드리스 시뮬레이션), `tools/chk.py`(데이터·링크·개인정보 검사)로 검증합니다.
 
 ### 검증 결과
 
 - `python3 tools/verify.py` → 데스크톱/모바일 모두 **PASS** (말풍선 겹침 0 · 말풍선-라벨 0 · 말풍선-직원 0 · 라벨 겹침 0 · bad spot 0 · NaN 0)
-- `python3 tools/sim_test.py` → 보행·토의 15개 그룹 순환, 캔버스 NaN 0
-- `python3 tools/chk.py` → 레시피 15선 링크 형식 정상, 본명·거주 단지명 0건
+- `python3 tools/sim_test.py` → 보행·토의 17개 그룹 순환(15개 이상 관측), 캔버스 NaN 0, bad spot 0
+- `python3 tools/chk.py` → 레시피 15선·A/B/C안 링크 36개 형식 정상, 대표 9인·4팀, 개인정보 문자열 0건
 
 > 공개 저장소이므로 대표는 **뚜니 / 대표님**으로만 표기하며, 개인 식별 정보(본명·거주 단지 등)는 포함하지 않았습니다.
 > 레시피의 조리 시간은 원 출처 표기를 기준으로 정리했으며, 실제 조리 환경에 따라 달라질 수 있습니다.
+> 이 사이트는 투자·의료 조언이 아니며, 단순 요리 참고용입니다.
